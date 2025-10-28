@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Loop Love - Crochet Brand</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Pacifico&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Baloo+2&display=swap');
+
+    body {
+      margin: 0;
+      background-color: #fff7fa;
+      font-family: 'Baloo 2', cursive;
+      color: #5d3a6a;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 30px 20px 80px;
+      min-height: 100vh;
+    }
+
+    h1 {
+      font-family: 'Pacifico', cursive;
+      font-size: 3.5em;
+      color: #ff7597;
+      margin-bottom: 5px;
+    }
+
+    p.tagline {
+      font-size: 1.3em;
+      margin-top: 0;
+      margin-bottom: 30px;
+      color: #ff6584;
+    }
+
+    .profile-intro {
+      max-width: 600px;
+      text-align: center;
+      margin-bottom: 40px;
+      font-style: italic;
+      font-size: 1.1em;
+      line-height: 1.5em;
+      color: #8b5978;
+    }
+
+    .insta-contact {
+      position: relative;
+      cursor: pointer;
+      width: 80px;
+      height: 80px;
+      background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+      border-radius: 50%;
+      box-shadow: 0 4px 15px rgba(252, 72, 118, 0.5);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: visible;
+      margin-bottom: 50px;
+      transition: transform 0.3s ease;
+    }
+
+    .insta-contact::before {
+      content: '';
+      position: absolute;
+      top: -12px;
+      left: -12px;
+      width: 104px;
+      height: 104px;
+      border-radius: 50%;
+      border: 3px solid rgba(255, 111, 145, 0.5);
+      animation: pulse 2.5s infinite;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); opacity: 0.6; }
+      50% { transform: scale(1.15); opacity: 0.2; }
+      100% { transform: scale(1); opacity: 0.6; }
+    }
+
+    .insta-contact svg {
+      width: 48px;
+      height: 48px;
+      fill: white;
+      filter: drop-shadow(0 0 2px rgba(255, 255, 255, 0.7));
+      transition: transform 0.3s ease;
+    }
+
+    .insta-contact:hover svg {
+      transform: scale(1.1) rotate(10deg);
+    }
+
+    .products {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 25px;
+      max-width: 1200px;
+      width: 100%;
+    }
+
+    @media (max-width: 1000px) {
+      .products {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .products {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .product-card {
+      background: #ffecf1;
+      border-radius: 20px;
+      width: 260px;
+      box-shadow: 0 8px 20px rgba(255, 117, 151, 0.3);
+      text-align: center;
+      padding: 20px;
+      position: relative;
+      animation: bounce 4s ease-in-out infinite;
+      cursor: pointer;
+      justify-self: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .product-card.move-up { margin-top: -20px; }
+    .product-card.move-down { margin-top: 20px; }
+
+    .product-card:hover {
+      animation-play-state: paused;
+      transform: translateY(-10px) scale(1.05);
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-12px); }
+    }
+
+    .product-image {
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      object-fit: cover;
+      box-shadow: 0 5px 15px rgba(255, 117, 151, 0.5);
+      margin-bottom: 15px;
+    }
+
+    .product-name {
+      font-family: 'Pacifico', cursive;
+      font-size: 1.5em;
+      margin-bottom: 8px;
+      color: #d04a6c;
+    }
+
+    .product-desc {
+      font-size: 1em;
+      color: #8b5978;
+      margin-bottom: 5px;
+    }
+
+    .floating-hearts {
+      position: fixed;
+      pointer-events: none;
+      width: 100%;
+      height: 100%;
+      top: 0; left: 0;
+      overflow: visible;
+      z-index: 1;
+    }
+
+    .heart {
+      position: absolute;
+      width: 25px;
+      height: 25px;
+      background-color: #ff6d8e;
+      transform: rotate(-45deg);
+      animation: floatUp 6s linear forwards;
+    }
+
+    .heart:before,
+    .heart:after {
+      content: "";
+      position: absolute;
+      width: 25px;
+      height: 25px;
+      background-color: #ff6d8e;
+      border-radius: 50%;
+    }
+
+    .heart:before { top: -12.5px; left: 0; }
+    .heart:after  { left: 12.5px; top: 0; }
+
+    @keyframes floatUp {
+      0% { bottom: -50px; opacity: 1; transform: translateX(0) rotate(-45deg);}
+      100% { bottom: 110%; opacity: 0; transform: translateX(40px) rotate(-45deg);}
+    }
+
+    footer {
+      margin-top: 60px;
+      font-size: 0.9em;
+      color: #cba0b6;
+    }
+  </style>
+</head>
+<body>
+  <img src="image.png" alt="Loop Love Logo" style="max-width: 120px; height: auto;" />
+
+  <h1>Loop Love</h1>
+  <p class="tagline">Handmade with Love ❤️</p>
+
+  <div class="profile-intro">
+    Hello !! Let the crafter behind Loop Love be anonymous but we are here to turn your world into a cozy heaven . Each product is made with ♥️, from cozy scarves to cute amigurumi. I love creating warmth and joy stitch by stitch, just for you.
+  </div>
+
+  <a href="https://www.instagram.com/looploveofficial/" target="_blank" rel="noopener" aria-label="Instagram Link" class="insta-contact" title="Contact me on Instagram">
+    <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+      <path d="M7.75 2h8.5C19.1 2 22 4.9 22 8.25v7.5C22 19.1 19.1 22 16.25 22h-8.5C4.9 22 2 19.1 2 16.25v-7.5C2 4.9 4.9 2 7.75 2zm0 2C5.68 4 4 5.68 4 7.75v8.5C4 18.32 5.68 20 7.75 20h8.5c2.07 0 3.75-1.68 3.75-3.75v-8.5C20 5.68 18.32 4 16.25 4h-8.5zm7.25 2a1.25 1.25 0 110 2.5 1.25 1.25 0 010-2.5zM12 7a5 5 0 110 10 5 5 0 010-10zm0 2a3 3 0 100 6 3 3 0 000-6z"/>
+    </svg>
+  </a>
+
+  <div class="products">
+    <div class="product-card move-up" tabindex="0" aria-label="Crochet Cozy Scarf">
+      <img src="bouquet-forever.jpg" alt="flower bouquet-forever" class="product-image" />
+      <div class="product-name">Customizable Flower Bouquet</div>
+      <div class="product-desc">Cute and vibrant flower bouquet that never wilts.</div>
+    </div>
+    <div class="product-card move-up" tabindex="0" aria-label="Starry Night Bouquet">
+      <img src="bouquet-starry.jpg" alt="flower bouquet-starry" class="product-image" />
+      <div class="product-name">Starry Night Bouquet</div>
+      <div class="product-desc">A dreamy bouquet inspired by the night sky.</div>
+    </div>
+    <div class="product-card" tabindex="0" aria-label="Mini Summer Vibes Pouch">
+      <img src="WhatsApp Image 2025-07-10 at 21.40.06_b53890f5.jpg" alt="Mini Summer vibes Pouch" class="product-image" />
+      <div class="product-name">Mini Summer vibes Pouch</div>
+      <div class="product-desc">Perfect for holding your small essentials.</div>
+    </div>
+    <div class="product-card" tabindex="0" aria-label="Amigurumi Lion">
+      <img src="WhatsApp Image 2025-07-23 at 11.12.32_d31b5feb.jpg" alt="Crochet Amigurumi Bunny" class="product-image" />
+      <div class="product-name">Amigurumi Lion</div>
+      <div class="product-desc">Adorable handmade soft toy for all ages.</div>
+    </div>
+    <div class="product-card" tabindex="0" aria-label="Sunflower Keyring">
+      <img src="WhatsApp Image 2025-08-28 at 01.09.57_d443a37a.jpg" alt="Sunflower keyring" class="product-image" />
+      <div class="product-name">Sunflower Keyring</div>
+      <div class="product-desc">Brighten up your keys with this cheerful sunflower keyring.</div>
+    </div>
+    <div class="product-card" tabindex="0" aria-label="Sunflower Bag Charm">
+      <img src="WhatsApp Image 2025-08-28 at 01.10.28_29a7da79.jpg" alt="Sunflower bag charm" class="product-image" />
+      <div class="product-name">Sunflower Bag Charm</div>
+      <div class="product-desc">Add a touch of sunshine to your bag with this cute charm.</div>
+    </div>
+    <div class="product-card" tabindex="0" aria-label="Lemon Glasses Holder">
+      <img src="WhatsApp Image 2025-09-13 at 20.29.42_2ff1c730.jpg" alt="Lemon Glasses Holder" class="product-image" />
+      <div class="product-name">Lemon Glasses Holder</div>
+      <div class="product-desc">Keep your glasses safe and stylish with this cute holder.</div>
+    </div>
+    <div class="product-card" tabindex="0" aria-label="Evil Eye Home Charm">
+      <img src="WhatsApp Image 2025-09-14 at 19.53.30_bdfc7ce4.jpg" alt="Evil Eye Home Charm" class="product-image" />
+      <div class="product-name">Evil Eye Home Charm</div>
+      <div class="product-desc">Protect your space with this charming evil eye decor.</div>
+    </div>
+    <div class="product-card move-down" tabindex="0" aria-label="Mesh Sling Bag">
+      <img src="WhatsApp Image 2025-10-20 at 15.49.06_9ba63fb2.jpg" alt="Mesh Sling Bag" class="product-image" />
+      <div class="product-name">Mesh Sling Bag</div>
+      <div class="product-desc">Stylish and practical bag for your daily essentials.</div>
+    </div>
+    <div class="product-card move-up" tabindex="0" aria-label="Lover's Bouquet">
+      <img src="WhatsApp Image 2025-10-22 at 14.07.52_42377d52.jpg" alt="Lover's Bouquet" class="product-image" />
+      <div class="product-name">Lover's Bouquet</div>
+      <div class="product-desc">A gift from the lover , to the lover.</div>
+    </div>
+    <div class="product-card" tabindex="0" aria-label="Cozy Half Gloves">
+      <img src="WhatsApp Image 2025-07-09 at 03.14.13_3a86e2e1.jpg" alt="Cozy Half Gloves" class="product-image" />
+      <div class="product-name">Cozy Half Gloves</div>
+      <div class="product-desc">Keep your hands warm with these cozy half gloves.</div>
+    </div>
+    <div class="product-card" tabindex="0" aria-label="Cutest bow-clips">
+      <img src="bow-clips.jpg" alt="Cutest bow-clips" class="product-image" />
+      <div class="product-name">Cutest bow-clips</div>
+      <div class="product-desc">Bright and cute , perfect for your cute outfit.</div>
+    </div>
+  </div>
+
+  <div class="floating-hearts" aria-hidden="true"></div>
+
+  <footer>© 2025 Loop Love. All rights reserved.</footer>
+
+  <script>
+    // Floating hearts animation
+    const floatingHearts = document.querySelector('.floating-hearts');
+    function createHeart() {
+      const heart = document.createElement('div');
+      heart.classList.add('heart');
+      heart.style.left = Math.random() * window.innerWidth + 'px';
+      heart.style.animationDuration = 4 + Math.random() * 3 + 's';
+      floatingHearts.appendChild(heart);
+      setTimeout(() => { heart.remove(); }, 7000);
+    }
+    setInterval(createHeart, 600);
+  </script>
+</body>
+</html>
